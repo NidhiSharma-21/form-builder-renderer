@@ -1,0 +1,59 @@
+/* Presets */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+}
+ul,
+ol {
+  list-style: none;
+  // padding: 0;
+  // margin: 0;
+}
+button {
+  all: unset;
+  cursor: pointer;
+}
+html {
+  font-size: var(--font-s);
+  scroll-behavior: auto;
+}
+body {
+  // font-family: var(--font-family);
+  font-family: $labelRegular;
+  font-weight: 400;
+  // color: var(--waves-grey);
+  color: var(--waves-black);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  // overflow-x: hidden;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  // font-weight: 600 !important; //old style
+  line-height: 1.2;
+}
+h {
+  &-1 {
+    font-size: var(--font-xxl);
+  }
+  &-2 {
+    font-size: var(--font-xl);
+  }
+  &-3 {
+    font-size: var(--font-l);
+  }
+}
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.2s ease-in-out;
+}
+code {
+  font-family: var(--font-family);
+}

@@ -1,0 +1,47 @@
+// Styles for FormManagement.js
+
+.cic-form-management-wrapper {
+    padding: 24px;
+}
+
+.cic-form-breadcrumb {
+    margin-bottom: 16px;
+}
+
+.cic-form-management-header {
+    margin-bottom: 24px;
+}
+
+.cic-create-form-btn {
+    background: #5f249e;
+    border-color: #5f249e;
+    border-radius: 8px;
+
+    &:hover,
+    &:focus {
+        background: #4a1b7a;
+        border-color: #4a1b7a;
+    }
+}
+
+.cic-form-list-card {
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.cic-form-search-row {
+    margin-bottom: 16px;
+}
+
+.cic-form-title-icon-wrapper {
+    background: #5f249e;
+    border-radius: 4px;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .anticon {
+        color: white;
+    }
+}

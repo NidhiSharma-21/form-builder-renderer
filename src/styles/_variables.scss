@@ -1,0 +1,87 @@
+/* Screen Sizes for media queries
+  1600px
+  1200px;
+  992px; // desktop
+  768px; // tab
+  576px; // mobile
+*/
+
+:root {
+  /* Colors */
+  --waves-alt-purple: #7109b8;
+  --waves-primary: #5f249e;
+  --waves-primary-hover: #7e3bc8;
+  --waves-primary-hover-rgb: 126, 59, 200;
+  --waves-secondary: #ebe7ff;
+  --waves-light-grey: #d9d9d9; //old style
+  --waves-light-grey-2: #f4f4f4;
+  --waves-light-grey-3: #ececec;
+  --waves-light-grey-4: #b9b9b9;
+  --waves-lavender: #fbfbff;
+  // --waves-black: #1e1e1e; //old style
+  --waves-black: #545454;
+  // --waves-grey: #6e7375;// old style
+  --waves-grey: #868686;
+  --waves-stale: #e1e1e1;
+  // --waves-red: #ff5226; //old style
+  --waves-red: #ff1d1d;
+  --waves-green: #34a853;
+  --waves-white: #ffffff;
+  --waves-gradient-1: #ff6363;
+  --waves-gradient-2: #5f249e;
+  --waves-bright-purple: #7e3bc8; // Hover color
+  --waves-border-color: #c1c1c1;
+  --waves-color-creater: #4285f4;
+  --waves-color-invester: #34a853;
+  --waves-color-black-1: #555555;
+  --waves-color-sematic: #f0edff;
+  --waves-color-grey-1: #918d91;
+  --waves--color-grey-2: #898d8f;
+  --waves--color-grey-3: #868686;
+  --waves--color-grey-4: #545454;
+  --waves--color-grey-5: #212121;
+  --waves-msg-rec: #fbfbff;
+  --waves-sky-blue: #18dff2;
+
+  --waves-color-emailverify: #918d91;
+
+  --waves-color-facebook: #0078ff;
+  --waves-color-linkedin: #0a66c2;
+
+  /* Font names */
+  // --font-family: "Outfit", sans-serif;
+  --font-family: $labelRegular;
+
+  /* Font sizes */
+  --font-xxl: 40px;
+  --font-xl: 32px;
+  --font-l: 24px;
+  --font-m-20: 20px;
+  --font-m: 18px;
+  --font-xm: 16px;
+  --font-s: 14px;
+  --font-xs: 12px;
+  --font-xxs: 10px;
+
+  /* Border Radius */
+  --b-radius-1: 30px;
+  --b-radius-2: 15px;
+  --b-radius-3: 4px;
+
+  /* Card Container */
+  --card-container: 500px;
+
+  /* Padding */
+  --padding-20: 20px;
+  --padding-12: 12px;
+
+  /* CheckCircleOutlined */
+  --checkcircleoutlined-size: 54px;
+
+  /* Heights */
+  --header-height: 65px;
+  --footer-height: 65px;
+
+  /* Dimensions x4 */
+  --wb-dimen-base: 4px;
+}

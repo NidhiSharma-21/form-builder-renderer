@@ -1,0 +1,59 @@
+{
+  "name": "@nidhisharma_21/form-builder-renderer",
+  "version": "1.0.2",
+  "description": "Form Builder and Form Renderer React library",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./dist/style.css": "./dist/style.css",
+    "./style.css": "./dist/style.css"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "vite build && node -e 'const fs=require(\"fs\"); const f=fs.readdirSync(\"dist\").find(x=>x.endsWith(\".css\") && x!==\"style.css\"); if(f) fs.copyFileSync(\"dist/\"+f, \"dist/style.css\");'",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "@ant-design/icons": ">=5.0.0",
+    "antd": ">=5.0.0",
+    "dayjs": ">=1.11.0",
+    "react": ">=18.0.0 || >=19.0.0",
+    "react-dom": ">=18.0.0 || >=19.0.0",
+    "react-router-dom": ">=6.0.0 || >=7.0.0"
+  },
+  "dependencies": {
+    "axios": "^1.9.0",
+    "currency-codes": "^2.2.0",
+    "file-saver": "^2.0.5",
+    "iso-country-currency": "^0.8.0",
+    "jwt-decode": "^4.0.0",
+    "react-quill-new": "^3.7.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@ant-design/icons": "^5.6.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "antd": "^5.25.4",
+    "dayjs": "^1.11.13",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.6.2",
+    "sass": "^1.89.1",
+    "vite": "^6.2.0"
+  },
+  "keywords": [
+    "react",
+    "form-builder",
+    "form-renderer",
+    "form-builder-renderer",
+    "antd"
+  ],
+  "license": "MIT"
+}

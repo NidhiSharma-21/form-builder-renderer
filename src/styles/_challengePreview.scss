@@ -1,0 +1,1379 @@
+@import "./variables";
+
+.cic-preview-page {
+    background-color: #f8fafc;
+    min-height: 100vh;
+    padding: 0;
+    padding-bottom: 60px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+
+    .cic-preview-top-bar {
+        background-color: #ffffff;
+        border-bottom: 1px solid #e2e8f0;
+        margin-bottom: 24px;
+        padding: 12px 0;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+        width: 100%;
+        box-sizing: border-box;
+
+        .cic-top-bar-content {
+            width: 100%;
+            max-width: 100%;
+            margin: 0;
+            padding: 0 24px;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+
+            .cic-top-bar-left {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                min-width: 0;
+                flex: 1 1 auto;
+
+                .cic-back-btn {
+                    font-weight: 600;
+                    color: #475569;
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 6px;
+                    flex-shrink: 0;
+
+                    &:hover {
+                        color: #7000c0;
+                    }
+                }
+
+                .cic-top-bar-title {
+                    font-size: 15px;
+                    font-weight: 700;
+                    color: #1e293b;
+                    max-width: 320px;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    white-space: nowrap;
+                    flex-shrink: 1;
+                    min-width: 0;
+                }
+            }
+
+            .cic-top-bar-actions {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                flex-shrink: 0;
+                flex-wrap: nowrap;
+
+                .status-tag {
+                    text-transform: uppercase;
+                    font-weight: 700;
+                    padding: 4px 12px;
+                    border-radius: 100px;
+                    letter-spacing: 0.5px;
+                    margin: 0;
+                }
+
+                .publish-btn.ant-btn-primary {
+                    background-color: #7000c0;
+                    border-color: #7000c0;
+                    color: #fff;
+                    font-weight: 600;
+                    border-radius: 8px;
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 6px;
+
+                    &:hover,
+                    &:focus,
+                    &:active {
+                        background-color: #590099 !important;
+                        border-color: #590099 !important;
+                        color: #fff !important;
+                    }
+                }
+            }
+        }
+    }
+
+    .cic-preview-container {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 0 24px;
+        box-sizing: border-box;
+
+        @media (max-width: 768px) {
+            padding: 0 16px;
+        }
+    }
+
+    .cic-preview-breadcrumb {
+        margin-bottom: 24px;
+
+        .ant-breadcrumb-link,
+        a {
+            cursor: pointer;
+            color: #8c8c8c;
+            transition: color 0.2s ease;
+
+            &:hover {
+                color: #722ed1; // Purple hover
+            }
+        }
+    }
+
+    .cic-preview-loading,
+    .cic-preview-error {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 80vh;
+        width: 100%;
+    }
+
+    // Banner Section with Overlay - Exactly 1380 * 600 Aspect Ratio
+    .cic-preview-banner-container {
+        position: relative;
+        width: 100%;
+        margin-bottom: 24px;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        background: #0f172a;
+        aspect-ratio: 1380 / 600;
+        height: auto;
+
+        .cic-preview-banner {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .cic-banner-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.45) 50%, rgba(15, 23, 42, 0.05) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 32px 36px;
+            pointer-events: none;
+
+            @media (max-width: 768px) {
+                padding: 16px 20px;
+            }
+
+            @media (max-width: 480px) {
+                padding: 10px 14px;
+            }
+
+            .cic-banner-badge-row {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                margin-bottom: 10px;
+
+                @media (max-width: 768px) {
+                    margin-bottom: 6px;
+                }
+
+                @media (max-width: 480px) {
+                    margin-bottom: 4px;
+                }
+
+                .cic-preview-tag {
+                    border: none;
+                    font-weight: 700;
+                    text-transform: uppercase;
+                    letter-spacing: 0.6px;
+                    padding: 4px 14px;
+                    border-radius: 100px;
+                    font-size: 12px;
+                    background: rgba(255, 255, 255, 0.22);
+                    backdrop-filter: blur(8px);
+                    color: #ffffff;
+                    margin: 0;
+
+                    @media (max-width: 480px) {
+                        font-size: 10px;
+                        padding: 2px 8px;
+                    }
+
+                    &.cic-season-tag {
+                        background: rgba(112, 0, 192, 0.5);
+                    }
+                }
+            }
+
+            .cic-banner-title {
+                font-size: 38px;
+                font-weight: 800;
+                color: #ffffff !important;
+                margin: 0;
+                line-height: 1.25;
+                text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+                max-width: 900px;
+
+                @media (max-width: 992px) {
+                    font-size: 28px;
+                }
+
+                @media (max-width: 768px) {
+                    font-size: 20px;
+                }
+
+                @media (max-width: 480px) {
+                    font-size: 15px;
+                    line-height: 1.2;
+                }
+            }
+        }
+    }
+
+    // Free Flowing HTML Content (No Card Container)
+    .cic-html-content {
+        position: relative;
+        width: 100%;
+        margin-bottom: 32px;
+        font-size: 15px;
+        line-height: 1.7;
+        color: #1e293b;
+
+        &.cic-collapsed {
+            max-height: 280px;
+            mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+        }
+
+        &.cic-expanded {
+            max-height: none;
+        }
+
+        :where(h1, h2, h3, h4, h5, h6) {
+            font-weight: 700;
+            margin-top: 20px;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        :where(h1) {
+            font-size: 26px;
+        }
+
+        :where(h2) {
+            font-size: 22px;
+        }
+
+        :where(h3) {
+            font-size: 19px;
+        }
+
+        :where(h4) {
+            font-size: 16px;
+        }
+
+        :where(p) {
+            margin-bottom: 14px;
+            line-height: 1.7;
+        }
+
+        :where(a) {
+            color: #7000c0;
+            text-decoration: underline;
+            transition: color 0.2s ease;
+
+            &:hover {
+                color: #9013fe;
+            }
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            margin: 12px 0;
+        }
+
+        // Custom Landing Page Scoped Elements
+        .cic-lp-container {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            width: 100%;
+            margin: 10px 0;
+        }
+
+        .cic-lp-hero {
+            background: linear-gradient(135deg, #2e0854 0%, #4a1584 50%, #7000c0 100%);
+            color: #ffffff;
+            padding: 36px 28px;
+            border-radius: 18px;
+            box-shadow: 0 10px 25px -5px rgba(112, 0, 192, 0.25);
+            position: relative;
+            overflow: hidden;
+
+            .cic-lp-badge {
+                display: inline-block;
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 1px;
+                padding: 4px 12px;
+                border-radius: 20px;
+                background: rgba(255, 255, 255, 0.2);
+                color: #ffffff;
+                margin-bottom: 14px;
+                text-transform: uppercase;
+            }
+
+            .cic-lp-hero-title {
+                font-size: 26px;
+                font-weight: 800;
+                margin: 0 0 12px 0;
+                color: #ffffff !important;
+                line-height: 1.3;
+            }
+
+            .cic-lp-hero-desc {
+                font-size: 15px;
+                line-height: 1.6;
+                color: #e9d5ff !important;
+                margin: 0 0 20px 0;
+                max-width: 650px;
+            }
+
+            .cic-lp-hero-actions {
+                display: flex;
+                gap: 12px;
+                flex-wrap: wrap;
+            }
+        }
+
+        .cic-lp-grid {
+            display: grid;
+            gap: 16px;
+            width: 100%;
+
+            &.cic-lp-grid-2 {
+                grid-template-columns: repeat(2, 1fr);
+
+                @media (max-width: 768px) {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            &.cic-lp-grid-3 {
+                grid-template-columns: repeat(3, 1fr);
+
+                @media (max-width: 768px) {
+                    grid-template-columns: 1fr;
+                }
+            }
+        }
+
+        .cic-lp-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+            &:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+            }
+
+            .cic-lp-card-icon {
+                font-size: 24px;
+                margin-bottom: 10px;
+            }
+
+            .cic-lp-card-title {
+                font-size: 16px;
+                font-weight: 700;
+                margin: 0 0 8px 0;
+                color: #0f172a;
+            }
+
+            .cic-lp-card-text {
+                font-size: 14px;
+                color: #475569;
+                line-height: 1.6;
+                margin: 0;
+            }
+        }
+
+        .cic-lp-section {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+
+            .cic-lp-section-title {
+                font-size: 19px;
+                font-weight: 700;
+                margin: 0 0 14px 0;
+                color: #0f172a;
+                position: relative;
+                padding-bottom: 8px;
+
+                &::after {
+                    content: '';
+                    position: absolute;
+                    bottom: 0;
+                    left: 0;
+                    width: 32px;
+                    height: 3px;
+                    border-radius: 2px;
+                    background: #7000c0;
+                }
+            }
+        }
+
+        .cic-lp-callout {
+            background: rgba(112, 0, 192, 0.06);
+            border-left: 4px solid #7000c0;
+            border-radius: 0 10px 10px 0;
+            padding: 14px 18px;
+            margin: 16px 0;
+            font-size: 14px;
+            color: #334155;
+            line-height: 1.6;
+        }
+
+        .cic-lp-list {
+            padding-left: 20px;
+            margin: 14px 0;
+
+            li {
+                margin-bottom: 8px;
+                color: #475569;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+        }
+
+        .cic-lp-faq-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 16px 18px;
+            margin-bottom: 12px;
+
+            h4 {
+                font-size: 15px;
+                font-weight: 700;
+                margin: 0 0 6px 0;
+                color: #1e293b;
+            }
+
+            p {
+                font-size: 14px;
+                color: #64748b;
+                margin: 0;
+                line-height: 1.6;
+            }
+        }
+
+        .cic-lp-cta-box {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+            color: #ffffff;
+            padding: 30px 24px;
+            border-radius: 16px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+
+            h3 {
+                font-size: 20px;
+                font-weight: 700;
+                margin: 0;
+                color: #ffffff !important;
+            }
+
+            p {
+                font-size: 14px;
+                color: #cbd5e1 !important;
+                margin: 0;
+                max-width: 500px;
+            }
+        }
+
+        .cic-lp-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 22px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none !important;
+            transition: all 0.2s ease;
+            cursor: pointer;
+
+            &.cic-lp-btn-primary {
+                background: #7000c0;
+                color: #ffffff !important;
+                box-shadow: 0 4px 12px rgba(112, 0, 192, 0.3);
+
+                &:hover {
+                    background: #590099;
+                    transform: translateY(-1px);
+                    box-shadow: 0 6px 16px rgba(112, 0, 192, 0.4);
+                    color: #ffffff !important;
+                }
+            }
+        }
+
+        table.cic-lp-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 14px;
+
+            th,
+            td {
+                padding: 12px 14px;
+                border: 1px solid #e2e8f0;
+                text-align: left;
+            }
+
+            th {
+                background: #f8fafc;
+                font-weight: 600;
+                color: #1e293b;
+            }
+
+            tr:nth-child(even) {
+                background: #fdfdfe;
+            }
+        }
+    }
+
+    // Prizes Section
+    .cic-prizes-section {
+        background: #ffffff;
+        padding: 32px;
+        border-radius: 20px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+        margin-top: 32px;
+        margin-bottom: 48px;
+
+        h3.ant-typography {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 0;
+            color: #0f172a;
+        }
+
+        .cic-prize-pool-tag {
+            font-size: 16px;
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-weight: 700;
+            background-color: #e6fee6;
+            color: #27ae60;
+            border: 1px solid #27ae60;
+        }
+
+        .cic-prize-card {
+            text-align: center;
+            border-radius: 16px;
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.08); // Improved shadow
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+            width: fit-content; // kept from user edit
+            min-width: 100%; // Ensure it fills the grid column
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 32px 16px;
+            background: #fff; // Default bg
+            border: 1px solid #f0f0f0;
+
+            &:hover {
+                transform: translateY(-5px);
+                box-shadow: 0px 12px 24px rgba(0, 0, 0, 0.12);
+            }
+
+            .cic-prize-icon {
+                font-size: 32px;
+                margin-bottom: 16px;
+                width: 64px;
+                height: 64px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 50%;
+                margin: 0 auto 16px;
+                background: #f5f5f5;
+            }
+
+            // ... (rest of typography remains similar, just refined inside card)
+
+            .cic-prize-title {
+                font-size: 18px;
+                font-weight: 700;
+                margin-bottom: 8px;
+            }
+
+            .cic-prize-amount {
+                font-size: 22px;
+                font-weight: 800;
+                margin-bottom: 8px;
+                background: -webkit-linear-gradient(45deg, #333, #000);
+                -webkit-background-clip: text;
+                background-clip: text;
+                color: inherit;
+            }
+
+            // Rank Specific Styles - Enhanced
+            &.cic-prize-rank-1 {
+                background: linear-gradient(135deg, #fffcf0 0%, #fff7e6 100%);
+                border: 1px solid #ffe58f;
+
+                .cic-prize-icon {
+                    color: #d48806;
+                    background: rgba(255, 215, 0, 0.15);
+                }
+
+                .cic-prize-amount {
+                    color: #d46b08;
+                }
+            }
+
+            &.cic-prize-rank-2 {
+                background: linear-gradient(135deg, #fcfcfc 0%, #f5f5f5 100%);
+                border: 1px solid #d9d9d9;
+
+                .cic-prize-icon {
+                    color: #595959;
+                    background: rgba(0, 0, 0, 0.05);
+                }
+            }
+
+            &.cic-prize-rank-3 {
+                background: linear-gradient(135deg, #fff7f2 0%, #ffefe6 100%);
+                border: 1px solid #ffbb96;
+
+                .cic-prize-icon {
+                    color: #d4380d;
+                    background: rgba(212, 56, 13, 0.1);
+                }
+
+                .cic-prize-amount {
+                    color: #cf1322;
+                }
+            }
+
+            &.cic-prize-rank-other {
+                background: linear-gradient(135deg, #f0f5ff 0%, #e6f7ff 100%);
+                border: 1px solid #adc6ff;
+
+                .cic-prize-icon {
+                    color: #2f54eb;
+                    background: rgba(47, 84, 235, 0.1);
+                }
+
+                .cic-prize-title {
+                    color: #1d39c4;
+                }
+
+                .cic-prize-amount {
+                    background: none;
+                    -webkit-text-fill-color: initial;
+                    color: #1d39c4;
+                }
+            }
+        }
+    }
+
+    // Floating Actions Bar (Bottom-Right)
+    .cic-floating-actions-bar {
+        position: fixed;
+        bottom: 28px;
+        right: 28px;
+        z-index: 999;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        transition: all 0.3s ease;
+
+        &.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.85) translateY(20px);
+        }
+
+        .cic-floating-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 22px;
+            border-radius: 100px;
+            border: none;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 10px 25px -4px rgba(0, 0, 0, 0.2), 0 4px 10px rgba(0, 0, 0, 0.08);
+
+            &:hover {
+                transform: translateY(-3px) scale(1.02);
+            }
+
+            &:active {
+                transform: translateY(0) scale(0.98);
+            }
+
+            &.btn-prizes {
+                background: #ffffff;
+                color: #0f172a;
+                border: 1px solid #e2e8f0;
+                box-shadow: 0 10px 25px -4px rgba(15, 23, 42, 0.1), 0 2px 6px rgba(15, 23, 42, 0.04);
+
+                &:hover {
+                    border-color: rgba(95, 36, 158, 0.35);
+                    box-shadow: 0 12px 28px -4px rgba(95, 36, 158, 0.16);
+                }
+
+                .trigger-icon {
+                    color: var(--waves-primary, #5f249e);
+                    font-size: 16px;
+                }
+
+                .trigger-badge {
+                    background: #f5f0fa;
+                    color: var(--waves-primary, #5f249e);
+                    border: 1px solid #ebdcfc;
+                }
+            }
+
+            &.btn-register {
+                background: linear-gradient(135deg, #7000c0 0%, #4a0082 100%);
+                color: #ffffff;
+                box-shadow: 0 10px 25px -4px rgba(112, 0, 192, 0.45);
+
+                .trigger-icon {
+                    color: #facc15;
+                    font-size: 16px;
+                }
+
+                .trigger-badge {
+                    background: rgba(255, 255, 255, 0.22);
+                    color: #ffffff;
+                }
+            }
+
+            .trigger-badge {
+                padding: 2px 10px;
+                border-radius: 100px;
+                font-size: 12px;
+                font-weight: 600;
+                letter-spacing: 0.3px;
+            }
+        }
+    }
+
+    // Floating Slide-Up Prizes Panel
+    .cic-floating-prizes-panel {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        width: 580px;
+        max-width: calc(100vw - 32px);
+        max-height: calc(100vh - 70px);
+
+        &.count-1 {
+            width: 240px;
+        }
+
+        &.count-2 {
+            width: 410px;
+        }
+
+        &.count-3 {
+            width: 580px;
+        }
+
+        background: #ffffff;
+        border-radius: 20px;
+        box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(0, 0, 0, 0.06);
+        z-index: 1001;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        transform-origin: bottom right;
+        transform: scale(0.6) translateY(50px);
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+
+        &.open {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        @media (max-width: 640px) {
+            bottom: 0;
+            right: 0;
+            left: 0;
+            width: 100%;
+            max-width: 100%;
+            max-height: 85vh;
+            border-radius: 20px 20px 0 0;
+            transform-origin: bottom center;
+            transform: translateY(100%);
+
+            &.open {
+                transform: translateY(0);
+            }
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px 12px;
+            background: #ffffff;
+            border-bottom: none;
+
+            .panel-header-title {
+                font-size: 19px;
+                font-weight: 800;
+                color: #1e293b;
+                letter-spacing: -0.3px;
+            }
+
+            .panel-header-right {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+
+                .panel-total-pool-pill {
+                    display: inline-flex;
+                    align-items: center;
+                    background: #e6f9f0;
+                    color: #059669;
+                    font-size: 12px;
+                    font-weight: 700;
+                    padding: 4px 12px;
+                    border-radius: 100px;
+                }
+
+                .panel-close-btn {
+                    border: none;
+                    background: #f1f5f9;
+                    color: #64748b;
+                    width: 28px;
+                    height: 28px;
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    cursor: pointer;
+                    transition: all 0.2s ease;
+                    font-size: 12px;
+
+                    &:hover {
+                        background: #e2e8f0;
+                        color: #0f172a;
+                        transform: scale(1.05);
+                    }
+                }
+            }
+        }
+
+        .panel-content {
+            padding: 4px 18px 20px;
+            overflow-y: auto;
+            background: #ffffff;
+            max-height: calc(100vh - 160px);
+
+            &::-webkit-scrollbar {
+                width: 5px;
+            }
+
+            &::-webkit-scrollbar-thumb {
+                background: #cbd5e1;
+                border-radius: 10px;
+            }
+        }
+
+        .cic-prize-card {
+            position: relative;
+            border-radius: 16px;
+            padding: 16px 10px 14px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 160px;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: default;
+            overflow: hidden;
+
+            &:hover {
+                transform: translateY(-3px);
+            }
+
+            .prize-card-badge {
+                font-size: 10px;
+                font-weight: 700;
+                padding: 2px 8px;
+                border-radius: 100px;
+                margin-bottom: 10px;
+                display: inline-block;
+            }
+
+            .prize-card-medallion {
+                width: 32px;
+                height: 32px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 15px;
+                margin-bottom: 8px;
+
+                svg {
+                    display: block;
+                }
+            }
+
+            .prize-card-title {
+                font-size: 13px;
+                font-weight: 700;
+                color: #1e293b;
+                line-height: 1.25;
+                margin-bottom: 4px;
+            }
+
+            .prize-card-amount {
+                font-size: 20px;
+                font-weight: 800;
+                letter-spacing: -0.4px;
+                color: #6366f1;
+                line-height: 1.1;
+                margin-bottom: 2px;
+            }
+
+            .prize-card-subtitle {
+                font-size: 10.5px;
+                font-weight: 500;
+                color: #64748b;
+            }
+
+            // Rank 1 / Winner: Sunny Golden Yellow
+            &.tier-gold {
+                background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+                border: 1px solid rgba(253, 230, 138, 0.8);
+                box-shadow: 0 3px 14px rgba(245, 158, 11, 0.12);
+
+                .prize-card-badge {
+                    background: #f59e0b;
+                    color: #ffffff;
+                    font-size: 10px;
+                    font-weight: 800;
+                    letter-spacing: 0.5px;
+                    border-radius: 6px;
+                    padding: 2px 10px;
+                }
+
+                .prize-card-medallion {
+                    background: rgba(245, 158, 11, 0.15);
+                    color: #d97706;
+                }
+
+                .prize-card-amount {
+                    color: #6366f1;
+                    font-size: 22px;
+                }
+            }
+
+            // Rank 2 / 1st Runner Up (Second Winner): Soft Peach Orange
+            &.tier-silver {
+                background: linear-gradient(180deg, #fff7ed 0%, #ffedd5 100%);
+                border: 1px solid rgba(254, 215, 170, 0.7);
+                box-shadow: 0 3px 14px rgba(234, 88, 12, 0.08);
+
+                .prize-card-badge {
+                    background: rgba(255, 237, 213, 0.95);
+                    color: #c2410c;
+                }
+
+                .prize-card-medallion {
+                    background: rgba(234, 88, 12, 0.12);
+                    color: #ea580c;
+                }
+
+                .prize-card-amount {
+                    color: #6366f1;
+                }
+            }
+
+            // Rank 3 / 2nd Runner Up (Third Winner): Soft Mint Green
+            &.tier-bronze {
+                background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%);
+                border: 1px solid rgba(187, 247, 208, 0.7);
+                box-shadow: 0 4px 20px rgba(22, 163, 74, 0.08);
+
+                .prize-card-badge {
+                    background: rgba(220, 252, 231, 0.95);
+                    color: #15803d;
+                }
+
+                .prize-card-medallion {
+                    background: rgba(22, 163, 74, 0.12);
+                    color: #16a34a;
+                }
+
+                .prize-card-amount {
+                    color: #6366f1;
+                }
+            }
+
+            // Rank 4+: Soft Lavender/Purple
+            &.tier-other {
+                background: linear-gradient(180deg, #faf5ff 0%, #f3e8ff 100%);
+                border: 1px solid rgba(233, 213, 255, 0.7);
+                box-shadow: 0 4px 16px rgba(147, 51, 234, 0.08);
+
+                .prize-card-badge {
+                    background: rgba(243, 232, 255, 0.95);
+                    color: #7e22ce;
+                }
+
+                .prize-card-medallion {
+                    background: rgba(147, 51, 234, 0.12);
+                    color: #9333ea;
+                }
+
+                .prize-card-amount {
+                    color: #6366f1;
+                }
+            }
+        }
+    }
+
+    // Backdrop for Floating Panel
+    .cic-floating-register-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.35);
+        backdrop-filter: blur(2px);
+        z-index: 1000;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+
+        &.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+    }
+
+    // Bottom-Right Expanding Registration Panel
+    .cic-floating-register-panel {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        width: 410px;
+        max-width: calc(100vw - 32px);
+        max-height: calc(100vh - 80px);
+        background: #ffffff;
+        border-radius: 24px;
+        box-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(0, 0, 0, 0.08);
+        z-index: 1001;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        transform-origin: bottom right;
+        transform: scale(0.5) translateY(60px);
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+
+        &.open {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            background: #ffffff;
+            border-bottom: 1px solid #f1f5f9;
+
+            .panel-header-title {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                font-size: 16px;
+                font-weight: 700;
+                color: #0f172a;
+
+                .panel-badge {
+                    font-size: 11px;
+                    font-weight: 700;
+                    text-transform: uppercase;
+                    padding: 2px 8px;
+                    border-radius: 100px;
+                    background: #f3e8ff;
+                    color: #7000c0;
+                }
+            }
+
+            .panel-close-btn {
+                border: none;
+                background: #f1f5f9;
+                color: #64748b;
+                width: 32px;
+                height: 32px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                transition: all 0.2s ease;
+
+                &:hover {
+                    background: #e2e8f0;
+                    color: #0f172a;
+                }
+            }
+        }
+
+        .panel-content {
+            padding: 18px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            background: #f8fafc;
+
+            .cic-register-card,
+            .cic-dates-card {
+                border-radius: 16px;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+                border: 1px solid #e2e8f0;
+                background: #ffffff;
+
+                .ant-card-body {
+                    padding: 20px;
+                }
+            }
+
+            .cic-register-card {
+                h4.ant-typography {
+                    margin-bottom: 20px;
+                    font-weight: 800;
+                    font-size: 18px;
+                    color: #0f172a;
+                }
+
+                .cic-register-stat {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: flex-start;
+                    gap: 16px;
+                    margin-bottom: 14px;
+                    font-size: 14px;
+
+                    .ant-typography-secondary {
+                        color: #64748b;
+                        flex-shrink: 0;
+                        white-space: nowrap;
+                    }
+
+                    strong,
+                    .ant-typography-danger,
+                    .cic-stat-value {
+                        color: #1e293b;
+                        text-align: right;
+                        word-break: break-word;
+                        min-width: 0;
+                    }
+
+                    .cic-stat-ellipsis {
+                        display: -webkit-box;
+                        -webkit-line-clamp: 2;
+                        -webkit-box-orient: vertical;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        cursor: default;
+                    }
+                }
+
+                .cic-register-btn {
+                    margin-top: 18px;
+                    margin-bottom: 10px;
+                    background: #7000c0;
+                    border-color: #7000c0;
+                    color: #ffffff !important;
+                    font-weight: 700;
+                    height: 48px;
+                    border-radius: 10px;
+                    font-size: 15px;
+
+                    &:hover:not(:disabled):not([disabled]) {
+                        background: #590099;
+                        border-color: #590099;
+                        color: #ffffff !important;
+                    }
+
+                    &:disabled,
+                    &[disabled],
+                    &.ant-btn-disabled {
+                        background: #f1f5f9 !important;
+                        border-color: #cbd5e1 !important;
+                        color: #475569 !important;
+                        font-weight: 700 !important;
+                        cursor: not-allowed !important;
+                        opacity: 1 !important;
+
+                        span {
+                            color: #475569 !important;
+                        }
+                    }
+                }
+
+                .cic-share-btn {
+                    border-radius: 10px;
+                    height: 44px;
+                    border: 1px solid #cbd5e1 !important;
+                    color: #475569 !important;
+                    background: #ffffff !important;
+                    font-weight: 600;
+
+                    &:hover {
+                        border-color: #7000c0 !important;
+                        color: #7000c0 !important;
+                        background: #faf5ff !important;
+                    }
+
+                    span {
+                        color: inherit !important;
+                    }
+                }
+            }
+
+            .cic-dates-card {
+                h5.ant-typography {
+                    margin-bottom: 20px;
+                    font-weight: 700;
+                    font-size: 16px;
+                    color: #0f172a;
+                }
+
+                .ant-space-item:last-child .cic-date-item::before {
+                    display: none;
+                }
+
+                .cic-date-item {
+                    display: flex;
+                    gap: 16px;
+                    align-items: flex-start;
+                    position: relative;
+
+                    &::before {
+                        content: '';
+                        position: absolute;
+                        left: 4px;
+                        top: 14px;
+                        bottom: -30px;
+                        width: 2px;
+                        background-color: #e2e8f0;
+                        z-index: 0;
+                    }
+
+                    .cic-date-dot {
+                        width: 10px;
+                        height: 10px;
+                        border-radius: 50%;
+                        margin-top: 5px;
+                        position: relative;
+                        z-index: 1;
+
+                        &.cic-dot-green {
+                            background-color: #52c41a;
+                            box-shadow: 0 0 0 4px #f6ffed;
+                        }
+
+                        &.cic-dot-blue {
+                            background-color: #1890ff;
+                            box-shadow: 0 0 0 4px #e6f7ff;
+                        }
+
+                        &.cic-dot-red {
+                            background-color: #f5222d;
+                            box-shadow: 0 0 0 4px #fff1f0;
+                        }
+
+                        &.cic-dot-grey {
+                            background-color: #d9d9d9;
+                            box-shadow: 0 0 0 4px #f5f5f5;
+                        }
+                    }
+
+                    .cic-date-val {
+                        font-weight: 600;
+                        font-size: 13px;
+                        color: #64748b;
+                        margin-bottom: 2px;
+                    }
+
+                    .cic-date-label {
+                        font-weight: 600;
+                        color: #1e293b;
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Pulse animation when an in-page CTA scrolls to the registration card
+@keyframes pulseHighlight {
+    0% {
+        box-shadow: 0 0 0 0 rgba(112, 0, 192, 0.5);
+        transform: scale(1);
+    }
+
+    50% {
+        box-shadow: 0 0 0 12px rgba(112, 0, 192, 0);
+        transform: scale(1.02);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(112, 0, 192, 0);
+        transform: scale(1);
+    }
+}
+
+.pulse-highlight {
+    animation: pulseHighlight 0.8s ease-in-out 3;
+    border: 2px solid #7000c0 !important;
+    border-radius: 16px !important;
+    transition: all 0.3s ease;
+}

@@ -1,0 +1,270 @@
+/* _formBuilder.scss from FormBuilderCustom.scss */
+
+@import "./variables";
+
+.cic-form-builder-custom {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    background-color: #f0f2f5;
+    /* Light gray background for the app area */
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+    /* --- LEFT PANEL: TOOLBOX --- */
+    .cic-panel-left {
+        width: 280px;
+        background: #fff;
+        border-right: 1px solid #ddd;
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+
+        .cic-panel-header {
+            height: 60px;
+            padding: 0 24px;
+            border-bottom: 1px solid #f0f0f0;
+            font-weight: 600;
+            font-size: 16px;
+            color: #000000d9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cic-toolbox-content {
+            padding: 12px;
+            overflow-y: auto;
+            flex: 1;
+
+            .cic-group-title {
+                font-size: 12px;
+                color: #00000073;
+                margin-bottom: 12px;
+                font-weight: 500;
+            }
+
+            .cic-toolbox-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                /* 3 items per row */
+                gap: 8px;
+            }
+
+            .cic-toolbox-item {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                background: #fff;
+                border: 1px solid #f0f0f0;
+                border-radius: 2px;
+                padding: 12px 4px;
+                cursor: grab;
+                transition: all 0.2s;
+                user-select: none;
+
+                &:hover {
+                    border-color: var(--waves-primary, #1890ff);
+                    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+                    color: var(--waves-primary, #1890ff);
+
+                    /* Icon color change on hover */
+                    .anticon {
+                        color: var(--waves-primary, #1890ff);
+                    }
+                }
+
+                .anticon {
+                    font-size: 20px;
+                    color: #00000073;
+                    margin-bottom: 8px;
+                }
+
+                .cic-item-title {
+                    font-size: 12px;
+                    color: #333;
+                    text-align: center;
+                }
+            }
+        }
+    }
+
+    /* --- CENTER PANEL: CANVAS --- */
+    .cic-panel-center {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        background: #fff;
+        /* Main canvas background */
+        position: relative;
+        overflow: hidden;
+
+        .cic-canvas-header {
+            height: 60px;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            /* actions on right */
+            padding: 0 24px;
+            background: #fff;
+            font-size: 16px;
+        }
+
+        .cic-canvas-area {
+            flex: 1;
+            padding: 24px 40px;
+            overflow-y: auto;
+            background: #faffff;
+            /* If "paper" look desired, make bg light gray and form-container white with shadow. 
+             But image shows full white canvas. */
+
+            .cic-empty-state {
+                text-align: center;
+                color: #676767;
+                border: 2px dashed #eee;
+                padding: 40px;
+                height: 500px;
+                border-radius: 8px;
+                background: #fff;
+            }
+
+            .cic-form-container {
+                max-width: 800px;
+                /* Limit width for readability */
+                margin: 0 auto;
+                min-height: 100%;
+                padding-bottom: 100px;
+            }
+        }
+
+        /* Field Wrapper in Canvas */
+        .cic-field-wrapper {
+            position: relative;
+            padding: 12px;
+            border: 1px dashed transparent;
+            margin-bottom: 2px;
+            transition: all 0.2s;
+            cursor: pointer;
+
+            &:hover {
+                background: #fafafa;
+            }
+
+            &.selected {
+                background: #e6f7ff;
+                /* Light blue bg */
+                border: 1px solid var(--waves-primary, #1890ff);
+                /* Solid blue border */
+                /* To match image "dashed border" vs "solid on select", 
+                   usually selected is solid blue. The image had dashed blue. 
+                   Let's stick to standard solid blue for selection. */
+
+                /* Action Bar on top right */
+                .cic-field-actions {
+                    display: flex;
+                }
+            }
+
+            .cic-field-actions {
+                display: none;
+                /* hidden by default */
+                position: absolute;
+                bottom: 100%;
+                right: 0;
+                background: var(--waves-primary, #1890ff);
+                color: #fff;
+                border-radius: 2px 2px 0 0;
+                z-index: 10;
+                height: 24px;
+                align-items: center;
+                font-size: 12px;
+                padding: 0 8px;
+
+                .cic-action-tag {
+                    margin-right: 8px;
+                    text-transform: capitalize;
+                    font-weight: 500;
+                    display: flex;
+                    align-items: center;
+                    gap: 4px;
+                    /* Add an icon before text if needed */
+                }
+
+                .cic-action-btn {
+                    cursor: pointer;
+                    margin-left: 8px;
+                    display: flex;
+                    align-items: center;
+
+                    &:hover {
+                        opacity: 0.8;
+                    }
+                }
+            }
+
+            /* Reduce Ant Form Item margin for compactness in builder */
+            .cic-preview-form-item {
+                margin-bottom: 0;
+
+                .ant-form-item-label>label {
+                    font-size: 14px;
+                    color: #666;
+                }
+            }
+        }
+    }
+
+    /* --- RIGHT PANEL: CONFIG --- */
+    .cic-panel-right {
+        width: 320px;
+        background: #fff;
+        border-left: 1px solid #ddd;
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+
+        .cic-panel-header {
+            height: 60px;
+            padding: 0 24px;
+            border-bottom: 1px solid #f0f0f0;
+            font-weight: 600;
+            font-size: 16px;
+            color: #000000d9;
+            display: flex;
+            align-items: center;
+        }
+
+        .cic-config-content {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+
+            .cic-no-selection {
+                padding: 24px;
+                text-align: center;
+                color: #999;
+            }
+
+            .settings-collapse {
+                .ant-collapse-header {
+                    font-weight: 600;
+                    font-size: 14px;
+                    padding: 12px 0 !important;
+                }
+
+                .ant-collapse-content-box {
+                    padding: 0 !important;
+                }
+
+                .ant-form-item-help {
+                    font-size: 12px;
+                    color: #888;
+                    margin-top: 4px;
+                }
+            }
+        }
+    }
+}
