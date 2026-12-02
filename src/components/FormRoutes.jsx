@@ -7,7 +7,7 @@ import GlobalFormPreviewPage from "./GlobalFormPreviewPage";
 import GlobalFormDetailsPage from "./GlobalFormDetailsPage";
 
 /**
- * FormRoutes renders the complete Waves Bazaar Forms suite with exact
+ * FormRoutes renders the complete Forms suite with exact
  * route matching (/forms, /forms/create, /forms/edit/:id, /forms/settings,
  * /forms/preview, /forms/details/:id).
  */

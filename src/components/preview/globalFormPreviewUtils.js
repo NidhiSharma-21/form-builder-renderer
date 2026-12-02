@@ -1,4 +1,4 @@
-// Waves Bazaar Form Preview Utilities
+// Form Preview Utilities
 // Aligns form schema parsing, section steps, and validation with published forms
 
 export const extractFormRecord = (apiRes, targetId) => {
