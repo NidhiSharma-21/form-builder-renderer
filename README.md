@@ -92,11 +92,25 @@ export default function CreateFormPage() {
 import React from "react";
 import { FormRenderer } from "@nidhisharma_21/form-builder-renderer";
 
-export default function PublicFormView({ formId }) {
+export default function PublicFormView({ formId, fields }) {
   return (
     <div style={{ maxWidth: 900, margin: "0 auto", padding: 24 }}>
       <FormRenderer
         formId={formId}
+        title="Registration Form"
+        fields={fields}
+        isMultiStep={true}
+        nextButtonColor="#2563eb"
+        nextButtonTextColor="#ffffff"
+        prevButtonColor="#475569"
+        submitButtonColor="#16a34a"
+        submitButtonTextColor="#ffffff"
+        stepperColor="#2563eb"
+        stepperActiveTextColor="#ffffff"
+        stepperCompletedBgColor="#dbeafe"
+        stepperPendingBgColor="#f1f5f9"
+        stepperPendingBorderColor="#cbd5e1"
+        stepperPendingTextColor="#64748b"
         onSubmit={(values) => {
           console.log("Submitted:", values);
         }}
@@ -105,3 +119,20 @@ export default function PublicFormView({ formId }) {
   );
 }
 ```
+
+#### `FormRenderer` Theme & Color Props (Optional)
+If not passed, the default `GlobalForms.scss` theme colors are used automatically.
+
+| Prop | Description | Default |
+| --- | --- | --- |
+| `nextButtonColor` | Background & border color for the Next button | `#DE0F8F` |
+| `nextButtonTextColor` | Text color for the Next button | `#ffffff` |
+| `prevButtonColor` | Text color for the Previous / Back button | `#71717a` |
+| `submitButtonColor` | Background & border color for the Submit button | `#DE0F8F` |
+| `submitButtonTextColor` | Text color for the Submit button | `#ffffff` |
+| `stepperColor` | Active step circle fill & completed step border/text/line color | `#DE0F8F` / `#A100FF` |
+| `stepperActiveTextColor` | Text/icon color inside the active step circle | `#ffffff` |
+| `stepperCompletedBgColor` | Background color of completed step circles | `#faf5ff` |
+| `stepperPendingBgColor` | Background color of upcoming (next/pending) step circles | `#ffffff` |
+| `stepperPendingBorderColor` | Border color of upcoming step circles | `#cbd5e1` |
+| `stepperPendingTextColor` | Text color of upcoming step circles & labels | `#64748b` |

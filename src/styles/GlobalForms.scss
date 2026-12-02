@@ -416,21 +416,21 @@
     flex-shrink: 0;
     
     &.active {
-      background-color: #DE0F8F;
+      background-color: var(--renderer-stepper-color, #DE0F8F);
       border: none;
-      color: #ffffff;
+      color: var(--renderer-stepper-active-text, #ffffff);
       box-shadow: 0 2px 6px rgba(222, 15, 143, 0.2);
     }
     &.completed {
-      background-color: #faf5ff;
-      border: 1.5px solid #A100FF;
-      color: #A100FF;
+      background-color: var(--renderer-stepper-completed-bg, #faf5ff);
+      border: 1.5px solid var(--renderer-stepper-color, #A100FF);
+      color: var(--renderer-stepper-color, #A100FF);
       cursor: pointer;
     }
     &.pending {
-      background-color: #ffffff;
-      border: 1.5px solid #cbd5e1;
-      color: #64748b;
+      background-color: var(--renderer-stepper-pending-bg, #ffffff);
+      border: 1.5px solid var(--renderer-stepper-pending-border, #cbd5e1);
+      color: var(--renderer-stepper-pending-text, #64748b);
     }
   }
 
@@ -450,11 +450,11 @@
       font-weight: 700;
     }
     &.completed {
-      color: #A100FF;
+      color: var(--renderer-stepper-color, #A100FF);
       font-weight: 600;
     }
     &.pending {
-      color: #64748b;
+      color: var(--renderer-stepper-pending-text, #64748b);
       font-weight: 500;
     }
   }
@@ -468,7 +468,7 @@
     transition: all 0.3s ease;
 
     &.completed {
-      background-color: #A100FF;
+      background-color: var(--renderer-stepper-color, #A100FF);
     }
     &.pending {
       background-color: #e2e8f0;
@@ -601,9 +601,9 @@
     margin-top: 32px;
 
     .next-btn {
-      background-color: #DE0F8F;
-      border-color: #DE0F8F;
-      color: #ffffff;
+      background-color: var(--renderer-next-btn-bg, #DE0F8F);
+      border-color: var(--renderer-next-btn-bg, #DE0F8F);
+      color: var(--renderer-next-btn-color, #ffffff);
       height: 48px;
       border-radius: 10px;
       font-size: 16px;
@@ -612,8 +612,20 @@
       box-shadow: 0 1px 3px rgba(222, 15, 143, 0.2);
 
       &:hover {
-        background-color: #C5006C !important;
-        border-color: #C5006C !important;
+        background-color: var(--renderer-next-btn-bg, #C5006C) !important;
+        border-color: var(--renderer-next-btn-bg, #C5006C) !important;
+        filter: brightness(0.92);
+      }
+
+      &.submit-btn {
+        background-color: var(--renderer-submit-btn-bg, #DE0F8F);
+        border-color: var(--renderer-submit-btn-bg, #DE0F8F);
+        color: var(--renderer-submit-btn-color, #ffffff);
+
+        &:hover {
+          background-color: var(--renderer-submit-btn-bg, #C5006C) !important;
+          border-color: var(--renderer-submit-btn-bg, #C5006C) !important;
+        }
       }
     }
   }
@@ -623,12 +635,13 @@
     margin-top: 14px;
 
     .back-btn {
-      color: #71717a;
+      color: var(--renderer-prev-btn-color, #71717a);
       font-weight: 500;
       font-size: 14px;
 
       &:hover {
-        color: #52525b;
+        color: var(--renderer-prev-btn-color, #52525b);
+        opacity: 0.85;
       }
     }
   }
@@ -649,19 +662,20 @@
     }
 
     .submit-btn {
-      background-color: #DE0F8F;
-      border-color: #DE0F8F;
+      background-color: var(--renderer-submit-btn-bg, #DE0F8F);
+      border-color: var(--renderer-submit-btn-bg, #DE0F8F);
       border-radius: 8px;
       height: 42px;
       padding: 0 28px;
       font-weight: 600;
       font-size: 14px;
-      color: #ffffff;
+      color: var(--renderer-submit-btn-color, #ffffff);
       box-shadow: 0 1px 3px rgba(222, 15, 143, 0.2) !important;
 
       &:hover, &:focus {
-        background-color: #C5006C !important;
-        border-color: #C5006C !important;
+        background-color: var(--renderer-submit-btn-bg, #C5006C) !important;
+        border-color: var(--renderer-submit-btn-bg, #C5006C) !important;
+        filter: brightness(0.92);
         box-shadow: 0 2px 6px rgba(222, 15, 143, 0.3) !important;
       }
     }

@@ -17,6 +17,17 @@ const GlobalFormRenderer = ({
   registrationEndDate,
   formClosingDate,
   eventEndDate,
+  nextButtonColor,
+  nextButtonTextColor,
+  prevButtonColor,
+  submitButtonColor,
+  submitButtonTextColor,
+  stepperColor,
+  stepperActiveTextColor,
+  stepperCompletedBgColor,
+  stepperPendingBgColor,
+  stepperPendingBorderColor,
+  stepperPendingTextColor,
 }) => {
   const [form] = Form.useForm();
   const [currentStep, setCurrentStep] = useState(0);
@@ -292,8 +303,33 @@ const GlobalFormRenderer = ({
 
   const activeStepData = stepSections[currentStep] || { heading: title || "Form", subtitle: "", items: fields };
 
+  const customThemeVars = {
+    ...(nextButtonColor ? { "--renderer-next-btn-bg": nextButtonColor } : {}),
+    ...(nextButtonTextColor ? { "--renderer-next-btn-color": nextButtonTextColor } : {}),
+    ...(prevButtonColor ? { "--renderer-prev-btn-color": prevButtonColor } : {}),
+    ...(submitButtonColor
+      ? { "--renderer-submit-btn-bg": submitButtonColor }
+      : nextButtonColor
+      ? { "--renderer-submit-btn-bg": nextButtonColor }
+      : {}),
+    ...(submitButtonTextColor
+      ? { "--renderer-submit-btn-color": submitButtonTextColor }
+      : nextButtonTextColor
+      ? { "--renderer-submit-btn-color": nextButtonTextColor }
+      : {}),
+    ...(stepperColor ? { "--renderer-stepper-color": stepperColor } : {}),
+    ...(stepperActiveTextColor ? { "--renderer-stepper-active-text": stepperActiveTextColor } : {}),
+    ...(stepperCompletedBgColor ? { "--renderer-stepper-completed-bg": stepperCompletedBgColor } : {}),
+    ...(stepperPendingBgColor ? { "--renderer-stepper-pending-bg": stepperPendingBgColor } : {}),
+    ...(stepperPendingBorderColor ? { "--renderer-stepper-pending-border": stepperPendingBorderColor } : {}),
+    ...(stepperPendingTextColor ? { "--renderer-stepper-pending-text": stepperPendingTextColor } : {}),
+  };
+
   return (
-    <div className="global-form-preview-modal global-form-renderer-wrapper">
+    <div
+      className="global-form-preview-modal global-form-renderer-wrapper"
+      style={customThemeVars}
+    >
       {/* Main Form Title Header */}
       <div className="preview-header" style={{ marginBottom: showMultiStep ? 24 : 32 }}>
         <h1 className={`preview-title ${showMultiStep ? "" : "single"}`}>
@@ -773,7 +809,7 @@ const GlobalFormRenderer = ({
             <Button
               type="primary"
               onClick={handleNextStep}
-              className="next-btn"
+              className={currentStep < totalSteps - 1 ? "next-btn" : "next-btn submit-btn"}
             >
               {currentStep < totalSteps - 1 ? "Save & Next" : "Submit Form"}
             </Button>
